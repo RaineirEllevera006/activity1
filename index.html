@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of Raineir S. Ellevera, BSIT student and web development enthusiast.">
+    <title>Raineir Ellevera | Student Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="noise"></div>
+    <header class="nav-wrap">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="#home" aria-label="Go to home">
+                <span class="brand-mark">R</span>
+                <span>Raineir<span class="brand-dot">.</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+                <span></span><span></span>
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a class="active" href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#activities">Activities</a>
+                <a href="#skills">Skills</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container" id="home">
+            <div class="hero-copy reveal">
+                <p class="eyebrow"><span></span> Portfolio / 2026</p>
+                <h1>Raineir S.<br><em>Ellevera</em></h1>
+                <p class="hero-lead">2nd Year BSIT Student at Northern Bukidnon State College.</p>
+                <p class="hero-description">I build practical web experiences and explore technology, while spending my free time racing, drawing, and chasing the spirit of the BMW M3 E46 GTR.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#activities">Explore activities <span>&darr;</span></a>
+                    <a class="button button-ghost" href="https://github.com/RaineirEllevera006" target="_blank" rel="noreferrer">GitHub <span>&nearr;</span></a>
+                </div>
+            </div>
+            <div class="hero-visual reveal">
+                <div class="portrait-frame">
+                    <div class="portrait-accent"></div>
+                    <img src="images/rei.png" alt="Raineir Ellevera portfolio artwork">
+                    <div class="status-card">
+                        <span class="status-dot"></span>
+                        <div><small>Currently</small><strong>Building & learning</strong></div>
+                    </div>
+                </div>
+                <div class="race-tag"><span>01</span> Endurance mindset</div>
+            </div>
+        </section>
+
+        <section class="ticker" aria-label="Portfolio highlights">
+            <div class="ticker-track">
+                <span>WEB DEVELOPMENT</span><b>&#9670;</b><span>JAVA</span><b>&#9670;</b><span>JAVASCRIPT</span><b>&#9670;</b><span>MOTORSPORT</span><b>&#9670;</b><span>DESIGN</span>
+                <span aria-hidden="true">WEB DEVELOPMENT</span><b aria-hidden="true">&#9670;</b><span aria-hidden="true">JAVA</span><b aria-hidden="true">&#9670;</b><span aria-hidden="true">JAVASCRIPT</span><b aria-hidden="true">&#9670;</b><span aria-hidden="true">MOTORSPORT</span><b aria-hidden="true">&#9670;</b><span aria-hidden="true">DESIGN</span>
+            </div>
+        </section>
+
+        <section class="about section container" id="about">
+            <div class="section-heading reveal">
+                <p class="eyebrow"><span></span> About me</p>
+                <h2>Curious mind,<br><em>competitive spirit.</em></h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-copy reveal">
+                    <p class="about-lead">I am an IT student focused on understanding how software works and turning ideas into useful digital experiences.</p>
+                    <p>I love endurance racing, especially the engineering and discipline behind it. My favorite car is the BMW M3 E46 GTR driven by Hans-Joachim Stuck at the 24 Hours of Nurburgring. I also enjoy drawing, learning new technologies, and improving through every activity.</p>
+                </div>
+                <div class="tech-panel reveal">
+                    <div class="tech-row"><span>01</span><strong>Java</strong><small>Programming</small></div>
+                    <div class="tech-row"><span>02</span><strong>HTML</strong><small>Structure</small></div>
+                    <div class="tech-row"><span>03</span><strong>CSS</strong><small>Interface</small></div>
+                    <div class="tech-row"><span>04</span><strong>JavaScript</strong><small>Interaction</small></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="activities section" id="activities">
+            <div class="container">
+                <div class="section-heading activities-heading reveal">
+                    <div>
+                        <p class="eyebrow"><span></span> Selected work</p>
+                        <h2>Activities <em>01—13</em></h2>
+                    </div>
+                    <p>A complete collection of my school activities, preserved and integrated into this single portfolio.</p>
+                </div>
+                <div class="project-grid" id="projectGrid"></div>
+            </div>
+        </section>
+
+        <section class="skills section container" id="skills">
+            <div class="section-heading reveal">
+                <p class="eyebrow"><span></span> Capabilities</p>
+                <h2>My <em>toolkit.</em></h2>
+            </div>
+            <div class="skills-grid">
+                <article class="skill-card reveal"><div class="skill-number">01</div><h3>Languages</h3><p>Java</p><p>HTML</p><p>CSS</p><p>JavaScript</p></article>
+                <article class="skill-card reveal"><div class="skill-number">02</div><h3>Web Tools</h3><p>LeafletJS</p><p>REST APIs</p><p>DOM Events</p><p>Responsive Layout</p></article>
+                <article class="skill-card reveal"><div class="skill-number">03</div><h3>Workflow</h3><p>VS Code</p><p>Git</p><p>GitHub</p><p>Vercel</p></article>
+            </div>
+        </section>
+
+        <section class="contact section" id="contact">
+            <div class="container contact-inner reveal">
+                <div>
+                    <p class="eyebrow light"><span></span> Get in touch</p>
+                    <h2>Let’s create<br><em>something.</em></h2>
+                </div>
+                <div class="contact-links">
+                    <a href="https://www.instagram.com/krau_tz" target="_blank" rel="noreferrer"><span>Instagram</span><strong>@krau_tz &nearr;</strong></a>
+                    <a href="https://github.com/RaineirEllevera006" target="_blank" rel="noreferrer"><span>GitHub</span><strong>RaineirEllevera006 &nearr;</strong></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container"><span>&copy; 2026 Raineir S. Ellevera</span><a href="#home">Back to top &uarr;</a></div>
+    </footer>
+
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-shell">
+            <header class="modal-header">
+                <div><p id="modalMeta"></p><h2 id="modalTitle"></h2></div>
+                <button class="modal-close" type="button" aria-label="Close project">&times;</button>
+            </header>
+            <div class="modal-content">
+                <div class="preview-pane active" id="previewPane">
+                    <iframe id="projectFrame" title="Project preview" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
