@@ -384,42 +384,12 @@ a {
   position: relative;
   height: 210px;
   overflow: hidden;
-  background: var(--preview-bg, #dce8ff);
 }
-.project-preview::before {
-  content: "";
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  right: -45px;
-  top: -55px;
-  border: 24px solid var(--preview-accent, var(--blue));
-  border-radius: 50%;
-  opacity: 0.9;
-}
-.preview-window {
-  position: absolute;
-  left: 24px;
-  right: 24px;
-  bottom: 0;
-  height: 150px;
-  padding: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 12px 30px rgba(9, 10, 13, 0.12);
-}
-.preview-window-bar {
-  height: 7px;
-  width: 48%;
-  background: var(--preview-accent, var(--blue));
-  margin-bottom: 15px;
-}
-.preview-window-line {
-  height: 6px;
-  margin: 8px 0;
-  background: #cfd4dd;
-}
-.preview-window-line.short {
-  width: 62%;
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .preview-number {
   position: absolute;
@@ -429,7 +399,9 @@ a {
   font:
     800 13px "Manrope",
     sans-serif;
-  color: var(--preview-accent, var(--blue));
+  color: white;
+  padding: 5px 8px;
+  background: rgba(9, 10, 13, 0.72);
 }
 .project-body {
   flex: 1;

@@ -102,34 +102,14 @@ const projects = [
   },
 ];
 
-const palette = [
-  ["#dce8ff", "#1769ff"],
-  ["#dfe5ea", "#111820"],
-  ["#e8e1d6", "#a56c3f"],
-  ["#dcebe5", "#17855d"],
-  ["#e5e1ef", "#7254a8"],
-  ["#ddebed", "#28828c"],
-  ["#ece2df", "#b45c50"],
-  ["#dfe6ef", "#3d63a5"],
-  ["#e7e4d8", "#81764e"],
-  ["#dfe7e5", "#466e66"],
-  ["#e5e1ed", "#715b91"],
-  ["#dae7f1", "#337da8"],
-  ["#dce9de", "#4f875d"],
-];
-
 const grid = document.getElementById("projectGrid");
 projects.forEach((project, index) => {
   const card = document.createElement("article");
   card.className = "project-card reveal";
   card.innerHTML = `
-        <div class="project-preview" style="--preview-bg:${palette[index][0]};--preview-accent:${palette[index][1]}">
+        <div class="project-preview">
+            <img src="images/sc${Number(project.number)}.png" alt="Activity ${project.number} screenshot" loading="lazy">
             <span class="preview-number">ACT / ${project.number}</span>
-            <div class="preview-window">
-                <div class="preview-window-bar"></div>
-                <div class="preview-window-line"></div>
-                <div class="preview-window-line short"></div>
-            </div>
         </div>
         <div class="project-body">
             <h3>${project.title}</h3>
