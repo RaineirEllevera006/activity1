@@ -345,7 +345,9 @@ locations.forEach(function (location) {
     option.value = location.id;
     option.textContent = location.name;
 
-    locationDropdown.appendChild(option);
+    if (locationDropdown) {
+        locationDropdown.appendChild(option);
+    }
 
 });
 
@@ -410,7 +412,7 @@ function findLocation(locationId) {
 ======================================== */
 
 // Detect dropdown selection
-locationDropdown.addEventListener("change", function () {
+if (locationDropdown) locationDropdown.addEventListener("change", function () {
 
     const locationId = this.value;
 
@@ -438,7 +440,7 @@ const clearSearch =
 
 
 // Search when the user types
-searchInput.addEventListener("input", function () {
+if (searchInput && searchResults) searchInput.addEventListener("input", function () {
 
     // Get search keyword
     const searchText = this.value.toLowerCase().trim();
@@ -500,7 +502,9 @@ searchInput.addEventListener("input", function () {
             findLocation(item.location.id);
 
             // Update dropdown selection
-            locationDropdown.value = item.location.id;
+            if (locationDropdown) {
+                locationDropdown.value = item.location.id;
+            }
 
             // Display selected location in search bar
             searchInput.value = item.location.name;
@@ -524,7 +528,7 @@ searchInput.addEventListener("input", function () {
    9. CLEAR SEARCH
 ======================================== */
 
-clearSearch.addEventListener("click", function () {
+if (clearSearch && searchInput && searchResults) clearSearch.addEventListener("click", function () {
 
     // Clear search field
     searchInput.value = "";
@@ -548,7 +552,7 @@ clearSearch.addEventListener("click", function () {
 // Hide results when clicking outside search area
 document.addEventListener("click", function (event) {
 
-    if (!event.target.closest(".search-container")) {
+    if (searchResults && !event.target.closest(".search-container")) {
 
         searchResults.style.display = "none";
 
@@ -564,7 +568,7 @@ document.addEventListener("click", function (event) {
 const zoomOutBtn =
     document.getElementById("zoomOutBtn");
 
-zoomOutBtn.addEventListener("click", function () {
+if (zoomOutBtn) zoomOutBtn.addEventListener("click", function () {
 
     // Zoom out one level
     map.zoomOut();
@@ -579,7 +583,7 @@ zoomOutBtn.addEventListener("click", function () {
 const showAllBtn =
     document.getElementById("showAllBtn");
 
-showAllBtn.addEventListener("click", function () {
+if (showAllBtn) showAllBtn.addEventListener("click", function () {
 
     // Display all pinned locations
     map.fitBounds(locationBounds, {
@@ -588,12 +592,16 @@ showAllBtn.addEventListener("click", function () {
     });
 
     // Reset dropdown
-    locationDropdown.value = "";
+    if (locationDropdown) {
+        locationDropdown.value = "";
+    }
 
     // Clear search
-    searchInput.value = "";
-    searchResults.innerHTML = "";
-    searchResults.style.display = "none";
+    if (searchInput && searchResults) {
+        searchInput.value = "";
+        searchResults.innerHTML = "";
+        searchResults.style.display = "none";
+    }
 
 });
 

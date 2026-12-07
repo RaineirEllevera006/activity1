@@ -4,7 +4,7 @@ const projects = [
     title: "Personal Introduction",
     description: "A first HTML page introducing my name and personal details.",
     tech: ["HTML"],
-    preview: "activity1.html",
+    preview: "projects/activity1.html",
   },
   {
     number: "02",
@@ -12,7 +12,7 @@ const projects = [
     description:
       "Ordered and unordered lists covering my interests and future goals.",
     tech: ["HTML"],
-    preview: "activity2.html",
+    preview: "projects/activity2.html",
   },
   {
     number: "03",
@@ -20,7 +20,7 @@ const projects = [
     description:
       "A structured image table featuring cars, games, and aviation favorites.",
     tech: ["HTML", "Images"],
-    preview: "activity3.html",
+    preview: "projects/activity3.html",
   },
   {
     number: "04",
@@ -28,7 +28,7 @@ const projects = [
     description:
       "A framed webpage layout with header, navigation, content, and footer sections.",
     tech: ["HTML", "CSS", "Frames"],
-    preview: "activity4/index.html",
+    preview: "projects/activity4/index.html",
   },
   {
     number: "05",
@@ -36,14 +36,14 @@ const projects = [
     description:
       "An introductory JavaScript interaction using browser alert boxes.",
     tech: ["HTML", "JavaScript"],
-    preview: "activity5.html",
+    preview: "projects/activity5.html",
   },
   {
     number: "06",
     title: "JavaScript Prompt",
     description: "User input handling with prompts and dynamic text display.",
     tech: ["HTML", "JavaScript"],
-    preview: "activity6.html",
+    preview: "projects/activity6.html",
   },
   {
     number: "07",
@@ -51,7 +51,7 @@ const projects = [
     description:
       "A calculator that performs basic arithmetic using two numeric inputs.",
     tech: ["HTML", "JavaScript"],
-    preview: "activity7/activity7.html",
+    preview: "projects/activity7/activity7.html",
   },
   {
     number: "08",
@@ -59,7 +59,7 @@ const projects = [
     description:
       "For, while, and do-while loop demonstrations with custom output.",
     tech: ["HTML", "JavaScript"],
-    preview: "activity8/activity8.html",
+    preview: "projects/activity8/activity8.html",
   },
   {
     number: "09",
@@ -67,7 +67,7 @@ const projects = [
     description:
       "Generates random numbers from 1 to 100 with reset functionality.",
     tech: ["HTML", "JavaScript"],
-    preview: "activity9/activity9.html",
+    preview: "projects/activity9/activity9.html",
   },
   {
     number: "10",
@@ -75,14 +75,14 @@ const projects = [
     description:
       "Interactive mouse event counters for move, enter, and over events.",
     tech: ["HTML", "DOM", "CSS"],
-    preview: "activity10/activity10.html",
+    preview: "projects/activity10/activity10.html",
   },
   {
     number: "11",
     title: "Random Name Picker",
     description: "A text-based array application that randomly selects a name.",
     tech: ["HTML", "CSS", "JavaScript"],
-    preview: "activity11/activity11.html",
+    preview: "projects/activity11/activity11.html",
   },
   {
     number: "12",
@@ -90,7 +90,7 @@ const projects = [
     description:
       "An asynchronous API integration that retrieves and displays remote users.",
     tech: ["JavaScript", "Fetch", "API"],
-    preview: "activity12/index.html",
+    preview: "projects/activity12/index.html",
   },
   {
     number: "13",
@@ -98,12 +98,12 @@ const projects = [
     description:
       "A Leaflet and OpenStreetMap application for searching pinned locations.",
     tech: ["Leaflet", "Maps", "JavaScript"],
-    preview: "activity13/index.html",
+    preview: "projects/activity13/index.html",
   },
 ];
 
 const grid = document.getElementById("projectGrid");
-projects.forEach((project, index) => {
+if (grid) projects.forEach((project, index) => {
   const card = document.createElement("article");
   card.className = "project-card reveal";
   card.innerHTML = `
@@ -127,6 +127,7 @@ const modalMeta = document.getElementById("modalMeta");
 let lastFocused = null;
 
 function openProject(index) {
+  if (!modal || !frame || !modalTitle || !modalMeta) return;
   const project = projects[index];
   lastFocused = document.activeElement;
   modalTitle.textContent = project.title;
@@ -138,22 +139,24 @@ function openProject(index) {
 }
 
 function closeProject() {
+  if (!modal) return;
   modal.hidden = true;
   frame.src = "about:blank";
   document.body.classList.remove("modal-open");
   if (lastFocused) lastFocused.focus();
 }
 
-grid.addEventListener("click", (event) => {
+if (grid) grid.addEventListener("click", (event) => {
   const button = event.target.closest(".project-button");
   if (button) openProject(Number(button.dataset.project));
 });
-document.querySelector(".modal-close").addEventListener("click", closeProject);
-modal.addEventListener("click", (event) => {
+const modalClose = document.querySelector(".modal-close");
+if (modalClose) modalClose.addEventListener("click", closeProject);
+if (modal) modal.addEventListener("click", (event) => {
   if (event.target === modal) closeProject();
 });
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !modal.hidden) closeProject();
+  if (modal && event.key === "Escape" && !modal.hidden) closeProject();
 });
 
 const menuToggle = document.querySelector(".menu-toggle");
@@ -181,25 +184,30 @@ document
   .querySelectorAll(".reveal")
   .forEach((item) => revealObserver.observe(item));
 
-const navObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      document.querySelectorAll(".nav-links a").forEach((link) => {
-        link.classList.toggle(
-          "active",
-          link.getAttribute("href") === `#${entry.target.id}`,
-        );
-      });
-    });
-  },
-  { rootMargin: "-40% 0px -55%", threshold: 0 },
-);
-document
-  .querySelectorAll("main section[id]")
-  .forEach((section) => navObserver.observe(section));
+document.querySelectorAll(".nav-links a").forEach((link) => {
+  const linkFile = link.getAttribute("href");
+  const currentFile = window.location.pathname.split("/").pop() || "index.html";
+  link.classList.toggle(
+    "active",
+    linkFile === currentFile,
+  );
+});
 window.addEventListener("scroll", () =>
   document
     .querySelector(".nav-wrap")
     .classList.toggle("scrolled", scrollY > 20),
 );
+
+const activity13Map = document.getElementById("activity13Map");
+if (activity13Map) {
+  const fitMapFrame = () => {
+    const mapDocument = activity13Map.contentDocument;
+    const mapElement = mapDocument && mapDocument.getElementById("mymap");
+    if (mapElement) {
+      activity13Map.height = String(mapElement.offsetHeight);
+    }
+  };
+  activity13Map.addEventListener("load", fitMapFrame);
+  window.addEventListener("resize", fitMapFrame);
+  fitMapFrame();
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities | Raineir Ellevera</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="noise"></div>
+    <header class="nav-wrap">
+        <nav class="nav container" aria-label="Main navigation">
+            <a class="brand" href="index.html" aria-label="Go to home"><span class="brand-mark">R</span><span>Raineir<span class="brand-dot">.</span></span></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation"><span></span><span></span></button>
+            <div class="nav-links" id="navLinks">
+                <a href="index.html">Home</a><a href="about.html">About</a><a class="active" href="activities.html">Activities</a><a href="skills.html">Skills</a><a href="contact.html">Contact</a>
+            </div>
+        </nav>
+    </header>
+    <main>
+        <section class="activities section" id="activities">
+            <div class="container">
+                <div class="section-heading activities-heading reveal">
+                    <div><p class="eyebrow"><span></span> Selected work</p><h2>Activities <em>01—13</em></h2></div>
+                    <p>A complete collection of my school activities, preserved and integrated into this portfolio.</p>
+                </div>
+                <div class="project-grid" id="projectGrid"></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer"><div class="container"><span>&copy; 2026 Raineir S. Ellevera</span><a href="index.html">Back to home &uarr;</a></div></footer>
+    <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-shell">
+            <header class="modal-header"><div><p id="modalMeta"></p><h2 id="modalTitle"></h2></div><button class="modal-close" type="button" aria-label="Close project">&times;</button></header>
+            <div class="modal-content"><div class="preview-pane active" id="previewPane"><iframe id="projectFrame" title="Project preview" loading="lazy"></iframe></div></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
